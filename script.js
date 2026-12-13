@@ -58,6 +58,11 @@ if (webcomicGallery) {
             title: 'D&T Page 6',
             description: '-'
         },
+        {
+            src: `${pageBase}images/D&T Images/P7.JPG`,
+            title: 'D&T Page 7',
+            description: '-'
+        },
     ];
 
     let currentIndex = 0;
