@@ -38,6 +38,11 @@ if (webcomicGallery) {
             title: 'D&T Page 7',
             description: '-'
         },
+        {
+            src: `${pageBase}images/D&T Images/P8.JPG`,
+            title: 'D&T Page 8',
+            description: '-'
+        },
     ];
 
     let currentIndex = 0;
@@ -53,10 +58,10 @@ if (webcomicGallery) {
                 <button type="button" class="comic-nav comic-nav-prev" data-direction="-1" aria-label="View previous page">
                     <img src="${pageBase}images/D&T Images/<.png" alt="Previous page" />
                 </button>
-                <button type="button" class="comic-nav comic-nav-next" data-direction="1" aria-label="View next page">
+                <button type="button" class="comic-nav comic-nav-next" data-direction="1" aria-label="View next page" ${currentIndex === webcomicPages.length - 1 ? 'disabled' : ''}>
                     <img src="${pageBase}images/D&T Images/>.png" alt="Next page" />
                 </button>
-                <button type="button" class="comic-nav comic-nav-end" data-target="${webcomicPages.length - 1}" aria-label="Go to last page">
+                <button type="button" class="comic-nav comic-nav-end" data-target="${webcomicPages.length - 1}" aria-label="Go to last page" ${currentIndex === webcomicPages.length - 1 ? 'disabled' : ''}>
                     <img src="${pageBase}images/D&T Images/>>.png" alt="Last page" />
                 </button>
             </div>
@@ -71,7 +76,9 @@ if (webcomicGallery) {
                     currentIndex = Number(button.dataset.target);
                 } else {
                     const direction = Number(button.dataset.direction || 0);
-                    currentIndex = (currentIndex + direction + webcomicPages.length) % webcomicPages.length;
+                    currentIndex = direction > 0
+                        ? Math.min(currentIndex + direction, webcomicPages.length - 1)
+                        : (currentIndex + direction + webcomicPages.length) % webcomicPages.length;
                 }
                 renderWebcomic();
             });
@@ -84,8 +91,8 @@ if (webcomicGallery) {
             renderWebcomic();
         }
 
-        if (event.key === 'ArrowRight') {
-            currentIndex = (currentIndex + 1) % webcomicPages.length;
+        if (event.key === 'ArrowRight' && currentIndex < webcomicPages.length - 1) {
+            currentIndex += 1;
             renderWebcomic();
         }
     });

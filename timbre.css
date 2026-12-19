@@ -259,10 +259,15 @@ a {
     }
 }
 
-.comic-nav:hover,
-.comic-nav:focus-visible {
+.comic-nav:not(:disabled):hover,
+.comic-nav:not(:disabled):focus-visible {
     transform: translateY(-1px);
     opacity: 0.85;
+}
+
+.comic-nav:disabled {
+    cursor: default;
+    opacity: 0.35;
 }
 
 .comic-counter {

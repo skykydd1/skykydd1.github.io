@@ -31,12 +31,12 @@ if (webcomicGallery) {
         {
             src: `${pageBase}images/D&T Images/dnt page 1.jpeg`,
             title: 'D&T Page 1',
-            description: '-'
+            description: 'Page 1'
         },
         {
             src: `${pageBase}images/D&T Images/DnT P1.jpeg`,
             title: 'D&T Panel 2',
-            description: '-'
+            description: 'Page 2'
         },
         {
             src: `${pageBase}images/D&T Images/DnT 3.jpeg`,
@@ -63,6 +63,11 @@ if (webcomicGallery) {
             title: 'D&T Page 7',
             description: '-'
         },
+        {
+            src: `${pageBase}images/D&T Images/P8.JPG`,
+            title: 'D&T Page 8',
+            description: '-'
+        },
     ];
 
     let currentIndex = 0;
@@ -73,10 +78,10 @@ if (webcomicGallery) {
         webcomicGallery.innerHTML = `
             <div class="comic-toolbar">
                 <button type="button" class="comic-nav comic-nav-prev" data-direction="-1" aria-label="View previous page">
-                    <img src="${pageBase}images/D&T Images/<.png" alt="Previous page" />
+                    <img src="${pageBase}images/D&T Images/Prev.png" alt="Previous page" />
                 </button>
                 <button type="button" class="comic-nav comic-nav-next" data-direction="1" aria-label="View next page">
-                    <img src="${pageBase}images/D&T Images/>.png" alt="Next page" />
+                    <img src="${pageBase}images/D&T Images/Next.png" alt="Next page" />
                 </button>
             </div>
             <figure class="comic-page">
